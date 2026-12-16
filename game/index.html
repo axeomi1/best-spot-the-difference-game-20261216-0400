@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Glance — 16 scenes · 1,008 details · 5–10 differences · 8 kinds of change · 4 modes</title>
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="eye"></span></div>
+      <div>
+        <h1>Second Glance</h1>
+        <p class="tagline">16 scenes · 1,008 details · 5–10 differences · 8 kinds of change · 4 modes</p>
+      </div>
+    </div>
+    <div id="hud" class="hidden">
+      <div class="hud-chip big" id="hud-left" title="Differences still hiding">
+        <span class="hud-num" id="hud-left-num">7</span>
+        <span class="hud-lab">LEFT TO FIND</span>
+      </div>
+      <div class="hud-chip"><span class="hud-num" id="hud-score">0</span><span class="hud-lab">SCORE</span></div>
+      <div class="hud-chip"><span class="hud-num" id="hud-combo">×1</span><span class="hud-lab">COMBO</span></div>
+      <div class="hud-chip"><span class="hud-num" id="hud-time">0:00</span><span class="hud-lab" id="hud-time-lab">TIME</span></div>
+      <div class="hud-chip"><span class="hud-num" id="hud-stars">☆☆☆</span><span class="hud-lab">STARS</span></div>
+    </div>
+    <nav id="top-actions">
+      <button id="btn-hint" class="btn gold hidden">💡 Hint <span id="hint-count"></span></button>
+      <button id="btn-sound" class="btn ghost" title="Toggle sound (M)">🔊</button>
+      <button id="btn-menu" class="btn ghost hidden">☰ Menu</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <!-- menu / level select -->
+    <section id="screen-menu" class="screen">
+      <div class="menu-hero">
+        <h2>The Mirror Atelier has a problem.</h2>
+        <p>Every painting that leaves the atelier is copied by the apprentice
+           <b>Pip</b> — who cannot resist changing a few small things. A cat
+           loses its stripes. A sign rewrites itself. A lantern turns pink.
+           You are the inspector. <b>Click every difference</b> between the
+           original and Pip's copy before your combo cools.</p>
+        <div class="mode-row" id="mode-row"></div>
+        <div class="diff-row" id="diff-row"></div>
+      </div>
+      <h3 class="grid-title">Campaign — sixteen paintings to inspect</h3>
+      <div id="level-grid"></div>
+      <div id="menu-foot"></div>
+    </section>
+
+    <!-- play -->
+    <section id="screen-play" class="screen hidden">
+      <div id="scene-head">
+        <div id="scene-title">Scene</div>
+        <div id="scene-sub"></div>
+        <div id="progress-dots"></div>
+      </div>
+      <div id="panels">
+        <figure class="panel-wrap">
+          <canvas id="panel-left" width="612" height="548"></canvas>
+          <figcaption>ORIGINAL</figcaption>
+        </figure>
+        <div id="vs-badge" aria-hidden="true">≠</div>
+        <figure class="panel-wrap">
+          <canvas id="panel-right" width="612" height="548"></canvas>
+          <figcaption>PIP'S COPY</figcaption>
+        </figure>
+      </div>
+      <div id="message-bar"><span id="message">Find every difference. Click either picture.</span></div>
+    </section>
+
+    <!-- results -->
+    <section id="screen-results" class="screen hidden"></section>
+  </main>
+
+  <footer id="footbar">
+    <span>Click a difference on either picture · <b>H</b> hint · <b>M</b> mute · <b>Esc</b> menu · wrong clicks cost points</span>
+    <span id="foot-save"></span>
+  </footer>
+  <div id="banner" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
